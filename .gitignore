@@ -1,0 +1,47 @@
+# Unity
+Library/
+Temp/
+Logs/
+obj/
+UserSettings/
+MemoryCaptures/
+Build/
+Builds/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Runtime
+*.log
+debug_images/
+output/
+outputs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.key
+*.pem
+credentials*
+secrets*
+
+# Unreferenced upstream source archives (extracted Unity assets are retained)
+wenny/unity/Assets/desktoppc/source/Desktop_Computer_LagzDesign/*.zip
+wenny/unity/Assets/desktoppc/source/Desktop_Computer_LagzDesign/*.zip.meta
+mochi_dual/unity/Assets/desktoppc/source/Desktop_Computer_LagzDesign/*.zip
+mochi_dual/unity/Assets/desktoppc/source/Desktop_Computer_LagzDesign/*.zip.meta
+wenny/unity/Assets/object_models/juice_demo/source/ORANGE JUICE.zip
+wenny/unity/Assets/object_models/juice_demo/source/ORANGE JUICE.zip.meta
+mochi_dual/unity/Assets/object_models/juice_demo/source/ORANGE JUICE.zip
+mochi_dual/unity/Assets/object_models/juice_demo/source/ORANGE JUICE.zip.meta

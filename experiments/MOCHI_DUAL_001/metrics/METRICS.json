@@ -1,0 +1,32 @@
+{
+  "experiment_id": "MOCHI_DUAL_001",
+  "database": "robot_exp_mochi_multi",
+  "collection": "experiment_logs_mochi_multi_semantic",
+  "mom_har": {
+    "correct": 51,
+    "total": 56,
+    "accuracy_percent": 91.0714
+  },
+  "dad_har": {
+    "correct": 54,
+    "total": 56,
+    "accuracy_percent": 96.4286
+  },
+  "combined_individual_har": {
+    "correct": 105,
+    "total": 112,
+    "accuracy_percent": 93.75
+  },
+  "scene_pairing_coverage": {
+    "paired_scenes": 35,
+    "expected_overlap_windows": 35,
+    "percent": 100.0
+  },
+  "whole_scene_exact_match": {
+    "correct": 32,
+    "total": 35,
+    "accuracy_percent": 91.4286
+  },
+  "identity_assignment_accuracy": "N/A",
+  "identity_assignment_note": "No independent annotated cue-to-person ground truth."
+}

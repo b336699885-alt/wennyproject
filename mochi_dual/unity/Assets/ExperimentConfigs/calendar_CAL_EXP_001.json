@@ -1,0 +1,20 @@
+{
+  "experimentId": "CAL_EXP_001",
+  "experimentName": "Calendar Variation Experiment 001",
+  "database": "robot_exp_CAL_EXP_001",
+  "collectionSuffix": "_semantic",
+  "systemMode": "semantic",
+  "user": "User_Dad",
+  "events": [
+    {"eventId":"E001","day":1,"virtualHour":7.0,"action":"Typing","animation":"Typing","spotField":"dadSpot_TypingDesk","expectedZone":"monitor_Zone","expectedObject":"monitor"},
+    {"eventId":"E002","day":1,"virtualHour":8.0,"action":"Drinking","animation":"Drinking","spotField":"dadSpot_DrinkDesk","expectedZone":"monitor_Zone","expectedObject":"monitor"},
+    {"eventId":"E003","day":1,"virtualHour":9.5,"action":"Eating","animation":"Eating","spotField":"dadSpot_EatSofa","expectedZone":"sofa_Zone","expectedObject":"sofa"},
+    {"eventId":"E004","day":1,"virtualHour":11.0,"action":"Watching","animation":"Watching","spotField":"dadSpot_WatchSofa","expectedZone":"tv_Zone","expectedObject":"tv"},
+    {"eventId":"E005","day":1,"virtualHour":12.5,"action":"Laying","animation":"Laying","spotField":"dadSpot_LaySofa","expectedZone":"sofa_Zone","expectedObject":"sofa"},
+    {"eventId":"E006","day":1,"virtualHour":14.0,"action":"Typing","animation":"Typing","spotField":"dadSpot_TypingDesk","expectedZone":"monitor_Zone","expectedObject":"monitor"},
+    {"eventId":"E007","day":1,"virtualHour":16.0,"action":"UsingPhone","animation":"UsingPhone","spotField":"dadSpot_PhoneSofa","expectedZone":"sofa_Zone","expectedObject":"sofa"},
+    {"eventId":"E008","day":1,"virtualHour":18.5,"action":"Eating","animation":"Eating","spotField":"dadSpot_EatDining","expectedZone":"cabinet_Zone","expectedObject":"cabinet"},
+    {"eventId":"E009","day":1,"virtualHour":20.0,"action":"Watching","animation":"Watching","spotField":"dadSpot_WatchSofa","expectedZone":"tv_Zone","expectedObject":"tv"},
+    {"eventId":"E010","day":1,"virtualHour":22.5,"action":"Laying","animation":"Laying","spotField":"dadSpot_LayBed","expectedZone":"dad's bed_Zone","expectedObject":"bed"}
+  ]
+}

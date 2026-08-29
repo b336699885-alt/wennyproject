@@ -1,0 +1,18 @@
+Experiment 2: HAR Corruption Robustness
+DB: robot_exp_WENNY_FULL_001_analysis_exp2
+
+Condition                 Acc  Correct   Total
+------------------------------------------------
+Baseline               89.4%      169     189  
+Light Corruption       81.5%      154     189  (−7.9%)
+Medium Corruption      78.3%      148     189  (−11.1%)
+Heavy Corruption       74.6%      141     189  (−14.8%)
+
+Worst drop by class (Baseline → Heavy):
+  Drinking         79.2% → 58.3%  (−20.8%)
+  Cooking          100.0% → 85.7%  (−14.3%)
+  Reading          100.0% → 69.2%  (−30.8%)
+  Cleaning         100.0% → 80.0%  (−20.0%)
+  UsingPhone       100.0% → 60.0%  (−40.0%)
+  Typing           100.0% → 75.0%  (−25.0%)
+  Opening          85.7% → 14.3%  (−71.4%)

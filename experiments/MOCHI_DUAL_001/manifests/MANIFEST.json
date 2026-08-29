@@ -1,0 +1,22 @@
+{
+  "experiment_id": "MOCHI_DUAL_001",
+  "status": "COMPLETE_WITH_DOCUMENTED_LIMITATION",
+  "start_time": "2026-08-19T09:13:33+08:00",
+  "end_time": "2026-08-19T20:22:54+08:00",
+  "unity_source_commit": "26c065d9b3c1430d2a23e6e100b97451e6bbc342",
+  "backend_source_commit": "0fb4022a8333c20760f2703e926a30a4ae1e902f",
+  "unity_project": "/home/mochi/pros/env3_mochi",
+  "backend_project": "/home/mochi/pros/pythonBackend3_mochi",
+  "backend_port": 5001,
+  "database": "robot_exp_mochi_multi",
+  "individual_records": 112,
+  "paired_scenes": 35,
+  "schedule_events_succeeded": 112,
+  "schedule_events_skipped": 0,
+  "original_wenny_modified_by_mochi_work": false,
+  "master_report": "/home/mochi/pros/MOCHI_MULTI_PERSON_001/08_final_report/FINAL_REPORT.md",
+  "limitations": [
+    "Eight pre-hotfix paired scenes lack persisted capture-time forward vectors and are explicitly marked facing_data_available=false.",
+    "Observation learning contains only the 27 post-hotfix records and is not a full-run behavior-learning baseline."
+  ]
+}

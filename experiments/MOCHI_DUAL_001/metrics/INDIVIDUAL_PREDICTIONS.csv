@@ -1,0 +1,113 @@
+episode_id,user,virtual_day,virtual_hour,ground_truth,spatial_action,correct,room,zone_label
+6b4a45b8-1c1d-45ff-aadf-8ba001acf020,User_Mom,1,7.0,Opening,Cooking,False,,refrigerator_Zone
+4d0816c9-f628-49ef-b79c-b4bc9700c01a,User_Dad,1,7.0,Typing,Sitting,False,,monitor_Zone
+9fc6b690-87b5-4b3d-beb7-e978fd44d6ba,User_Mom,1,8.0,Cleaning,Cleaning,True,,refrigerator_Zone
+fd533c40-80f6-4cca-9ebe-782e25252e2a,User_Dad,1,8.5,Drinking,Drinking,True,,monitor_Zone
+67cd72f5-a951-4e31-a57e-7844567d94aa,User_Mom,1,10.0,Reading,Reading,True,,sofa_Zone
+4d83f0b8-c75f-40f7-9dab-1fdaf44606ff,User_Dad,1,10.0,UsingPhone,UsingPhone,True,,sofa side 2_Zone
+5780e5d0-de23-48db-9f2e-2e98a65c6810,User_Dad,1,12.0,Eating,Eating,True,,refrigerator_Zone
+64e6798d-bd6a-4b48-9801-65d1f0745760,User_Mom,1,12.0,Eating,Eating,True,,refrigerator_Zone
+fd75a9ca-d3aa-4d7e-823e-0ebb44fc9116,User_Mom,1,15.0,Cleaning,Cleaning,True,,cabinet_Zone
+3108c74b-18ad-4cf9-ad99-39ae5835606b,User_Dad,1,15.5,Watching,Watching,True,,sofa_Zone
+f9f7b332-c07d-4622-9b54-3b48e056e5b3,User_Mom,1,18.0,Cooking,Cooking,True,,stove_Zone
+091fc77b-8772-4918-ad7f-55f0cc6c5189,User_Dad,1,18.0,Eating,Eating,True,,refrigerator_Zone
+cd27da27-75ac-43ee-a598-97a2d99e13d4,User_Dad,1,20.0,Watching,Watching,True,,sofa_Zone
+666b3249-66e4-4623-9d47-b8a9cd4f3d79,User_Mom,1,20.0,Watching,Watching,True,,sofa_Zone
+1b4ceb2d-7dcb-4c5b-bf68-2ecaf2ceab87,User_Mom,1,22.0,Reading,Reading,True,,dad's bed_Zone
+3a269fd3-13b1-4191-ba09-2029994c2784,User_Dad,1,22.5,Laying,Laying,True,,dad's bed_Zone
+0f5cb299-47b8-41d6-84a1-d20923de2547,User_Mom,2,7.0,Opening,Cooking,False,,refrigerator_Zone
+96e937ce-ece8-4314-865a-3405522c4a9e,User_Dad,2,7.0,Typing,Sitting,False,,monitor_Zone
+c973f683-0060-4b0d-aed3-21fba117f367,User_Mom,2,8.0,Cleaning,Cleaning,True,,refrigerator_Zone
+77771047-29db-4b54-82a2-89d50720b1c1,User_Dad,2,8.5,Drinking,Drinking,True,,monitor_Zone
+b66ea7fc-1094-405e-aaf7-8d6de68ed492,User_Mom,2,10.0,Reading,Reading,True,,sofa_Zone
+23b4975f-4d75-4909-b1fb-3f0d99473aad,User_Dad,2,10.0,UsingPhone,UsingPhone,True,,sofa side 2_Zone
+d74cced5-9fe1-4825-85d2-7bcc4d176d43,User_Dad,2,12.0,Eating,Eating,True,,refrigerator_Zone
+ec75998e-c718-41de-ad67-f5e58000acf1,User_Mom,2,12.0,Eating,Eating,True,,refrigerator_Zone
+325da31e-f9c6-4c19-b883-be193a643c17,User_Mom,2,15.0,Cleaning,Cleaning,True,,cabinet_Zone
+b882471a-00aa-4b8a-8c0d-83c4f0ee0240,User_Dad,2,15.5,Watching,Watching,True,,sofa_Zone
+f42b8772-e64e-44c4-a62e-20da0b4a608a,User_Mom,2,18.0,Cooking,Cooking,True,,stove_Zone
+588be3d3-630e-42b4-ba4b-2748ed60be11,User_Dad,2,18.0,Eating,Eating,True,,refrigerator_Zone
+41b05bed-1ce9-4f82-9a41-e0893f1ec57b,User_Dad,2,20.0,Watching,Watching,True,,sofa_Zone
+4f817691-3034-4a60-9762-2cb1a07e5289,User_Mom,2,20.0,Watching,Watching,True,,sofa_Zone
+57fe560f-eddf-494c-a010-00f2fcb11796,User_Mom,2,22.0,Reading,Reading,True,,dad's bed_Zone
+bc83e5d6-b3c3-476e-a6e4-4044771d161e,User_Dad,2,22.5,Laying,Laying,True,,dad's bed_Zone
+2355ba7e-3153-47e6-ab57-98875ad947af,User_Mom,3,7.0,Opening,Opening,True,,refrigerator_Zone
+cbabbbe3-f5db-4ad0-8023-c6b05d434c8d,User_Dad,3,7.0,Typing,Typing,True,,monitor_Zone
+57ff801a-1f74-4225-97d7-2ed837277739,User_Mom,3,8.0,Cleaning,Cleaning,True,,refrigerator_Zone
+d826f5de-2c2f-4d9e-bac9-0f16713d2dbf,User_Dad,3,8.5,Drinking,Drinking,True,,monitor_Zone
+0b330226-c299-4e33-b75c-ee999e416103,User_Dad,3,10.0,UsingPhone,UsingPhone,True,,sofa side 2_Zone
+5d284fec-74e0-44ea-82ff-34860601027e,User_Mom,3,10.0,Reading,Reading,True,,sofa_Zone
+205771c3-3e51-4b2f-8345-7157f219ba14,User_Dad,3,12.0,Eating,Eating,True,,refrigerator_Zone
+f9a9d940-3cd1-4b0e-91a1-2669e4eef981,User_Mom,3,12.0,Eating,Eating,True,,refrigerator_Zone
+9a273981-49b0-4ffd-ac87-2eff523cf681,User_Mom,3,15.0,Cleaning,Cleaning,True,,cabinet_Zone
+ab1c87b8-4ecc-416c-bc83-02b34e8e86a5,User_Dad,3,15.5,Watching,Watching,True,,sofa_Zone
+3158bff7-b84a-4fe5-bfc8-1aecbe929812,User_Mom,3,18.0,Cooking,Cooking,True,,stove_Zone
+466c718f-16bf-4f9d-8a4f-95b8e1c04d0a,User_Dad,3,18.0,Eating,Eating,True,,refrigerator_Zone
+34ce54b0-d7be-4635-b5ce-43ef0cae4727,User_Dad,3,20.0,Watching,Watching,True,,sofa_Zone
+b99fff98-dda1-4688-a308-011e0365282d,User_Mom,3,20.0,Watching,Watching,True,,sofa_Zone
+e99df728-8270-44d9-bb5e-0709f14bc11d,User_Mom,3,22.0,Reading,Reading,True,,dad's bed_Zone
+a09963f1-ac30-4f34-9a77-95134a739ec9,User_Dad,3,22.5,Laying,Laying,True,,dad's bed_Zone
+f3d1faa6-2f8d-4499-ad89-b241d25fb52d,User_Mom,4,7.0,Opening,Eating,False,,refrigerator_Zone
+045050ff-53e2-40ef-a0ea-587ac754e7f6,User_Dad,4,7.0,Typing,Typing,True,,monitor_Zone
+e40a99ae-83a8-4093-85fa-235aaa933724,User_Mom,4,8.0,Cleaning,Cleaning,True,,refrigerator_Zone
+2020433e-b5d5-4230-9038-ba307a60e962,User_Dad,4,8.5,Drinking,Drinking,True,,monitor_Zone
+204f4c5a-0dff-422b-a035-1ad95102531e,User_Mom,4,10.0,Reading,Reading,True,,sofa_Zone
+31a79e9c-ae80-4bf1-a08d-4beb60d6a801,User_Dad,4,10.0,UsingPhone,UsingPhone,True,,sofa side 2_Zone
+4500d6b9-52dc-45db-80bc-55d13a0a5618,User_Dad,4,12.0,Eating,Eating,True,,refrigerator_Zone
+e1ca327f-a288-4b48-bbc1-a3681d46e70d,User_Mom,4,12.0,Eating,Eating,True,,refrigerator_Zone
+25ae200c-3cd6-40d3-b81c-0820aec14340,User_Mom,4,15.0,Cleaning,Cleaning,True,,cabinet_Zone
+ae4b1eba-946b-45e9-8172-032e2e38af00,User_Dad,4,15.5,Watching,Watching,True,,sofa_Zone
+d0e13a80-338f-42a4-979a-9aa82adc8296,User_Mom,4,18.0,Cooking,Cooking,True,,stove_Zone
+c5384f3c-281b-4a2f-8a55-e50e2920b128,User_Dad,4,18.0,Eating,Eating,True,,refrigerator_Zone
+df5c66d2-59a6-443d-8d7b-ed56ba9798ed,User_Dad,4,20.0,Watching,Watching,True,,sofa_Zone
+238f80b5-bbe6-4879-a3ee-653341919ebe,User_Mom,4,20.0,Watching,Watching,True,,sofa_Zone
+0eb8839e-facf-4792-bb6b-a60f4f05289f,User_Mom,4,22.0,Reading,Reading,True,,dad's bed_Zone
+f73f9637-67a0-4db2-9d09-88f6f4b61964,User_Dad,4,22.5,Laying,Laying,True,,dad's bed_Zone
+68c7172e-c212-449e-9600-ae062dc47555,User_Mom,5,7.0,Opening,Opening,True,,refrigerator_Zone
+72edac83-e44a-4827-b547-7402be8f1bd3,User_Dad,5,7.0,Typing,Typing,True,,monitor_Zone
+21da5f53-9815-4c1c-ae91-cf0482d20c6a,User_Mom,5,8.0,Cleaning,Cleaning,True,,refrigerator_Zone
+92d0e20d-550c-42c3-8f50-d233c772ce77,User_Dad,5,8.5,Drinking,Drinking,True,,monitor_Zone
+7dab600a-5767-4a41-8e94-c24fa5ab904e,User_Dad,5,10.0,UsingPhone,UsingPhone,True,,sofa side 2_Zone
+2c6f7c55-d3b8-4df0-bb6c-188780680967,User_Mom,5,10.0,Reading,Reading,True,,sofa_Zone
+23418d47-2b80-412f-a875-d533890772fd,User_Dad,5,12.0,Eating,Eating,True,,refrigerator_Zone
+b807e94c-f57c-48c5-a28f-cd440a21f716,User_Mom,5,12.0,Eating,Eating,True,,refrigerator_Zone
+ab4174e3-47cc-4655-9869-1bd1d824e4df,User_Mom,5,15.0,Cleaning,Cleaning,True,,cabinet_Zone
+76cff284-c948-4df1-8b90-2adf2784ee29,User_Dad,5,15.5,Watching,Watching,True,,sofa_Zone
+3f050fb0-b7be-4c30-b41f-2650f9dc54d5,User_Mom,5,18.0,Cooking,Cooking,True,,stove_Zone
+9a1d1788-17f3-455c-a521-c26804057ce7,User_Dad,5,18.0,Eating,Eating,True,,refrigerator_Zone
+e0f55f9a-a388-4ce1-923b-eaeb675522d1,User_Dad,5,20.0,Watching,Watching,True,,sofa_Zone
+97194a62-ad6f-418a-8683-f0c4389f2747,User_Mom,5,20.0,Watching,Watching,True,,sofa_Zone
+caa2e504-1a8d-4e93-ba20-05f0c802c56f,User_Mom,5,22.0,Reading,Reading,True,,dad's bed_Zone
+0a257415-869c-4df3-867c-e43139f2446c,User_Dad,5,22.5,Laying,Laying,True,,dad's bed_Zone
+162b44a0-cc7e-4eea-8639-80c9224d6922,User_Dad,6,9.0,Laying,Laying,True,,dad's bed_Zone
+31978c2f-1fd0-4488-9179-d1044e38ae7d,User_Mom,6,9.0,Eating,Eating,True,,refrigerator_Zone
+14d03de5-1fa9-475a-a1a0-339ee3026b1c,User_Mom,6,10.5,Cooking,Cooking,True,,stove_Zone
+ef6a9f4d-c435-4afc-b452-0cd0e837d75f,User_Dad,6,11.0,Eating,Eating,True,,refrigerator_Zone
+4efb8664-a6a2-432e-a07d-8a96b9dd7728,User_Dad,6,12.0,UsingPhone,UsingPhone,True,,sofa side 2_Zone
+72a18aa8-2962-4a00-b5fc-93b24502a92a,User_Mom,6,12.0,Reading,Reading,True,,sofa_Zone
+747cfef3-f473-4ba6-94d7-e8e75e89d6e6,User_Mom,6,14.0,Laying,Eating,False,,sofa_Zone
+429cbb08-74c7-4079-8d57-d7e8c5da74d6,User_Dad,6,14.5,Watching,Watching,True,,sofa_Zone
+b95be3bf-839d-4d79-9e72-347e20e8e853,User_Dad,6,16.0,UsingPhone,UsingPhone,True,,sofa side 2_Zone
+fb2a5535-074c-4610-92aa-b010b505109c,User_Mom,6,16.0,UsingPhone,UsingPhone,True,,cabinet_Zone
+4e5ebaa2-ee37-47f2-8b30-cb197f7603aa,User_Dad,6,19.0,Eating,Eating,True,,refrigerator_Zone
+5c5dec6f-32b7-4b0c-a954-37de9d8c8400,User_Mom,6,19.0,Eating,Eating,True,,refrigerator_Zone
+7cf3fa83-a9e6-4265-9994-8dcce09b34ed,User_Dad,6,20.5,Watching,Watching,True,,sofa_Zone
+e0466ab3-647a-4552-baf8-c20002d489c5,User_Mom,6,20.5,Watching,Watching,True,,sofa_Zone
+0e4d9f83-91cc-4d97-9bc0-b6653acff5c0,User_Mom,6,23.0,Laying,Laying,True,,dad's bed_Zone
+f5d69147-934f-4726-ae23-292445550713,User_Dad,6,23.5,Reading,Reading,True,,sofa side 2_Zone
+1e9264a0-c0bb-43be-95e7-ea6694add619,User_Dad,7,9.0,Laying,Laying,True,,dad's bed_Zone
+25e833b0-fc1a-4084-af3f-ed38ad1976c9,User_Mom,7,9.0,Eating,Eating,True,,refrigerator_Zone
+5156ea1e-2de3-47bc-bcc8-372b33e33a50,User_Mom,7,10.5,Cooking,Cooking,True,,stove_Zone
+49195b26-007c-4fb5-86e7-bad050c33aa6,User_Dad,7,11.0,Eating,Eating,True,,refrigerator_Zone
+b8bbb881-afed-4529-accf-f80056788f95,User_Mom,7,12.0,Reading,Reading,True,,sofa_Zone
+d15800ce-8b77-4513-9d8e-fba479dd556d,User_Dad,7,12.0,UsingPhone,UsingPhone,True,,sofa side 2_Zone
+bfd83e8f-b3c2-445e-b178-a26e03ec1d61,User_Mom,7,14.0,Laying,Eating,False,,sofa_Zone
+d03cda10-eb6d-4d6d-bdfe-17262a2f91e4,User_Dad,7,14.5,Watching,Watching,True,,sofa_Zone
+d94ab951-7022-492a-b85c-eefe4f2a8e5c,User_Dad,7,16.0,UsingPhone,UsingPhone,True,,sofa side 2_Zone
+05299dce-65b9-45ab-8527-aa68da74dc84,User_Mom,7,16.0,UsingPhone,UsingPhone,True,,cabinet_Zone
+a90aac10-6e59-4d95-8dbf-26b084429b6c,User_Dad,7,19.0,Eating,Eating,True,,refrigerator_Zone
+7e34ad3f-089d-4d14-9e11-61c2340a3a63,User_Mom,7,19.0,Eating,Eating,True,,refrigerator_Zone
+303b94b7-0753-4741-9b4d-9a02ea7031bb,User_Dad,7,20.5,Watching,Watching,True,,sofa_Zone
+8f79b08a-6e15-4751-8868-d3bcae12d119,User_Mom,7,20.5,Watching,Watching,True,,sofa_Zone
+bea2aadb-b424-4cc6-9ebc-1b7914af846c,User_Mom,7,23.0,Laying,Laying,True,,dad's bed_Zone
+925cda30-c714-4deb-9bdf-02b03e68f061,User_Dad,7,23.5,Reading,Reading,True,,sofa side 2_Zone

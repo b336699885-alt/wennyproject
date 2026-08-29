@@ -1,0 +1,274 @@
+behavior_labels:
+  - "Drinking"
+  - "SeatedDrinking"
+  - "Sitting"
+  - "Eating"
+  - "Cooking"
+  - "Opening"
+  - "Laying"
+  - "Watching"
+  - "Reading"
+  - "Cleaning"
+  - "UsingPhone"
+  - "Typing"
+  - "StandUp"
+  - "PickingUp"
+  - "PuttingDown"
+  - "Standing"
+  - "Walking"
+
+no_weight_actions:
+  - "PickingUp"
+  - "PuttingDown"
+  - "Walking"
+  - "Standing"
+  - "StandUp"
+
+exclusive_behaviours:
+  - "Laying"
+  - "Cooking"
+  - "Opening"
+  - "Typing"
+  - "Cleaning"
+  - "Watching"
+
+room_impossible:
+  "BedRoom(dad)":
+    - "Cooking"
+    - "Cleaning"
+  Kitchen:
+    - "Laying"
+    - "Watching"
+    - "Typing"
+
+affordance_descriptions:
+  Eating:         "dining table or chair where person eats food with fork spoon or chopsticks"
+  Drinking:       "sink or table where person stands and drinks water juice or beverage from cup or bottle"
+  SeatedDrinking: "sofa or couch where person sits relaxing and drinks coffee tea or beverage"
+  Sitting:        "sofa chair or couch where person sits idle with empty hands doing nothing"
+  Cooking:        "stove or oven where person cooks food using pan pot or spatula"
+  Opening:        "refrigerator fridge or cabinet door that person opens to get items"
+  Laying:         "bed or sofa where person lies down to sleep or rest horizontally"
+  Watching:       "television sofa or couch where person watches screen or tv"
+  Reading:        "bed desk or sofa where person reads book magazine or document"
+  Cleaning:       "floor sink or surface where person cleans using broom mop or cloth"
+  UsingPhone:     "sofa bed or chair where person uses smartphone or makes phone call"
+  Typing:         "desk keyboard or monitor where person types on computer or laptop"
+  StandUp:        "sofa chair or bed where person rises from seated or lying position to stand up"
+  PickingUp:      "floor or table where person bends down to pick up an object"
+  PuttingDown:    "table shelf or surface where person sets down or places an object"
+  Standing:       "open area hallway or room where person stands still doing nothing"
+  Walking:        "hallway corridor or open floor where person walks or moves around"
+
+charades_affinity:
+  sofa:
+    Sitting:        1.000
+    Laying:         0.440
+    Watching:       0.268
+    Reading:        0.650
+    SeatedDrinking: 0.500
+    UsingPhone:     0.450
+  couch:
+    Sitting:        1.000
+    Laying:         0.440
+    Watching:       0.268
+    Reading:        0.650
+    SeatedDrinking: 0.500
+    UsingPhone:     0.450
+  "sofa side":
+    Sitting:        1.000
+    Laying:         0.440
+    Watching:       0.268
+    Reading:        0.650
+    SeatedDrinking: 0.500
+    UsingPhone:     0.450
+  "sofa side 2":
+    Sitting:        1.000
+    Laying:         0.440
+    Watching:       0.268
+    Reading:        0.650
+    SeatedDrinking: 0.500
+    UsingPhone:     0.450
+  stove:
+    Cooking:        1.000
+    Cleaning:       0.416
+  bed:
+    Sitting:        1.000
+    Laying:         0.840
+    Reading:        0.300
+  "dad's bed":
+    Sitting:        1.000
+    Laying:         0.840
+    Reading:        0.300
+  tv:
+    Watching:       1.000
+    Sitting:        0.622
+  television:
+    Watching:       1.000
+    Sitting:        0.622
+  refrigerator:
+    Opening:        1.000
+    Eating:         0.355
+    Drinking:       0.287
+  fridge:
+    Opening:        1.000
+    Eating:         0.355
+    Drinking:       0.287
+  "dining table":
+    Sitting:        1.000
+    Eating:         0.700
+    SeatedDrinking: 0.300
+  table:
+    Sitting:        1.000
+    Eating:         0.700
+    SeatedDrinking: 0.300
+  table2:
+    Sitting:        1.000
+    Eating:         0.700
+    SeatedDrinking: 0.300
+  chair:
+    Sitting:        1.000
+    Eating:         0.600
+    SeatedDrinking: 0.500
+    Typing:         0.600
+    Reading:        0.400
+  chair1:
+    Sitting:        1.000
+    Eating:         0.600
+    SeatedDrinking: 0.500
+    Typing:         0.600
+    Reading:        0.400
+  chair2:
+    Sitting:        1.000
+    Eating:         0.600
+    SeatedDrinking: 0.500
+    Typing:         0.600
+    Reading:        0.400
+  chair3:
+    Sitting:        1.000
+    Eating:         0.600
+    SeatedDrinking: 0.500
+    Typing:         0.600
+    Reading:        0.400
+  sink:
+    Cleaning:       1.000
+    Drinking:       0.451
+  desk:
+    Sitting:        1.000
+    Typing:         0.900
+    Reading:        0.200
+  monitor:
+    Typing:         0.900
+    Reading:        0.070
+  keyboard:
+    Typing:         0.950
+    Reading:        0.050
+  cabinet:
+    Opening:        0.600
+    Cleaning:       0.200
+  cabinet2:
+    Opening:        0.600
+    Cleaning:       0.200
+  toilet:
+    Cleaning:       1.000
+    Standing:       0.300
+
+vision_prototypes:
+  Drinking: >
+    standing upright vertical full body posture weight on both feet.
+    single hand gripping cylindrical beverage container bottle glass cup can.
+    wrist raised elbow bent arm lifting container upward toward face.
+    container rim touching or nearly touching lips mouth.
+    swallowing throat movement fluid intake liquid ingestion.
+    NOT seated NOT holding paper NOT glowing screen
+
+  SeatedDrinking: >
+    seated stationary resting posture single hand or both hands holding cup vessel mug glass can box.
+    lifting container toward lips swallowing hot cold beverage tea coffee juice soda cola refreshment.
+    sipping drinking liquid intake without chewing jaw stationary relaxed sitting position.
+    MUST be holding a cup mug glass bottle beverage container.
+    NOT hands empty NOT holding phone NOT holding book
+
+  Sitting: >
+    seated stationary resting posture both hands completely empty resting on lap or armrest.
+    no object held no beverage no book no phone no device whatsoever.
+    passive idle sitting neutral relaxed upright torso weight on seat surface.
+    NOT holding anything NOT drinking NOT reading NOT using phone NOT eating
+
+  Eating: >
+    seated posture head tilted slightly forward hands holding dining tools chopsticks fork spoon utensils bowl plate.
+    solid food substance nourishment meal chunk raised toward open mouth.
+    jaw actively moving rhythmic chewing mastication grinding swallowing ingesting foodstuff
+
+  Cooking: >
+    standing stationary fixed position facing forward heat source stove flame.
+    both hands gripping cookware pan pot wok spatula ladle utensil.
+    active wrist rotation forearm stirring circular mixing motion.
+    head slightly bowed gaze directed downward into vessel container.
+    thermal culinary processing food preparation repetitive arm cycle
+
+  Opening: >
+    standing upright position facing large vertical surface volumetric structure refrigerator fridge unit.
+    one arm fully extended forward hand gripping long door handle knob profile.
+    pulling door assembly outward executing swinging motion opening large interior storage appliance cabinet.
+    cool cold air release from interior
+
+  Laying: >
+    body horizontal reclined flat spine fully extended parallel to ground floor.
+    head supported resting total body weight distributed passive stillness repose.
+    eyes closed or ceiling directed gaze non focused facial muscles relaxed sleeping napping
+
+  Watching: >
+    seated upright vertical spine orientation head level.
+    eyes directed straight forward sustained visual focus fixed forward gaze alignment.
+    hands empty resting relaxed on lap passive reception.
+    stationary still body minimal facial skeletal movement ongoing attention
+
+  Reading: >
+    both hands holding open physical paper book magazine printed document.
+    visible white paper pages paper sheets tangible physical pages.
+    turning flipping paper page with finger.
+    head bowed eyes scanning printed black text words lines on paper.
+    NOT holding electronic device NOT glowing screen NOT digital display
+
+  Cleaning: >
+    standing active locomotion lateral weight shift stepping displacement.
+    both hands firmly gripping elongated shaft pole handle broom mop tool.
+    wide sweeping arc arm motion bilateral rhythmic push pull stroke.
+    tool tip contact floor ground surface low trajectory.
+    repetitive cyclical whole body coordination house chores maintenance
+
+  UsingPhone: >
+    single hand only unilateral grip holding thin flat rectangular smartphone device.
+    glowing illuminated digital screen display lit up bright.
+    thumb actively scrolling swiping tapping touching glass screen surface.
+    face angled downward chin dropped eyes locked on luminous phone display.
+    NOT holding paper NOT holding cup NOT raising hand to mouth
+
+  Typing: >
+    seated upright forward workstation posture.
+    both hands dual hands flat palms down fingers actively pressing tapping discrete keys input interface.
+    wrists low forearms level synchronized bilateral hand activity typing working coding
+
+  StandUp: >
+    body transitioning from seated or lying position to upright standing posture.
+    legs straightening pushing torso upward spine extending vertically.
+    arms may push against seat surface for support rising motion momentum.
+    mid-transition between horizontal or seated and fully vertical standing posture.
+    brief short duration movement not static not idle
+
+  PickingUp: >
+    bending forward at waist spine flexing hand reaching downward close to ground floor surface.
+    grasping small object item entity lifting upward elevation from ground counter
+
+  PuttingDown: >
+    bending forward or lowering arm hand lowering object item asset placing settling.
+    releasing grip item contact surface table floor setting down terminating carry
+
+  Standing: >
+    standing upright vertical body alignment both arms hanging loose at sides no object hands empty.
+    not moving idle stationary waiting neutral posture baseline status
+
+  Walking: >
+    locomotion legs stepping alternating feet forward displacement moving room path hallway.
+    arms swinging naturally body coordination walking gait translation motion velocity
