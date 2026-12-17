@@ -20,11 +20,23 @@ class FakeDB:
         self.multi_scene_logs = FakeCollection()
 
 
-def person(user, hour, action, room, zone, pos, forward, episode):
+def person(user, hour, action, room, zone, pos, forward, episode,
+           interaction_id="", held_object=None, expected_joint_action="",
+           object_id="", owner_before="", owner_after="",
+           transfer_success=False, hands_distance=-1, hands_close=False):
     return {"episode_id": episode, "user_id": user, "virtual_day": 1,
             "virtual_hour": hour, "action": action, "confidence": 0.8,
             "room": room, "zone": zone, "position": pos, "forward": forward,
-            "held_object": "book" if user == "User_Mom" else "phone"}
+            "held_object": held_object if held_object is not None else
+                           ("book" if user == "User_Mom" else "phone"),
+            "interaction_id": interaction_id,
+            "ground_truth_joint_action": expected_joint_action,
+            "object_id": object_id,
+            "object_owner_before": owner_before,
+            "object_owner_after": owner_after,
+            "object_transfer_success": transfer_success,
+            "hands_distance": hands_distance,
+            "hands_close": hands_close}
 
 
 class AggregatorTests(unittest.TestCase):
@@ -79,6 +91,91 @@ class AggregatorTests(unittest.TestCase):
         scene = self.agg.ingest(dad)
         cues = {p["user_id"]: p for p in scene["people"]}
         self.assertEqual(cues["User_Mom"]["confidence"], 0.0)
+
+    def test_detects_verified_handover_without_requiring_facing(self):
+        interaction_id = "handover-d1-t1"
+        transfer = {
+            "object_id": "cup-handover-d1-t1",
+            "owner_before": "User_Mom",
+            "owner_after": "User_Dad",
+            "transfer_success": True,
+        }
+        self.agg.ingest(person(
+            "User_Mom", 16.5, "GivingObject", "Kitchen", "table_Zone",
+            {"x": 0, "z": 0}, {"x": 0, "z": 1}, "mom-h1",
+            interaction_id=interaction_id, held_object="none",
+            expected_joint_action="HandOverObject",
+            hands_distance=0.12, hands_close=True, **transfer))
+        scene = self.agg.ingest(person(
+            "User_Dad", 16.5, "ReceivingObject", "Kitchen", "table_Zone",
+            {"x": 1, "z": 0}, {"x": 0, "z": 1}, "dad-h1",
+            interaction_id=interaction_id, held_object="cup",
+            expected_joint_action="HandOverObject",
+            hands_distance=0.12, hands_close=True, **transfer))
+
+        self.assertEqual(scene["joint_state"], "interactive_handover")
+        self.assertEqual(scene["joint_action"], "HandOverObject")
+        self.assertEqual(scene["ground_truth_joint_action"], "HandOverObject")
+        self.assertEqual(scene["interaction_id"], interaction_id)
+        self.assertEqual(scene["joint_action_confidence"], 1.0)
+        self.assertTrue(scene["interaction_candidate"])
+        self.assertFalse(scene["relations"]["facing_each_other"])
+        self.assertTrue(scene["relations"]["hands_close"])
+        self.assertEqual(scene["relations"]["hands_distance"], 0.12)
+        self.assertEqual(scene["object_transfer"]["owner_before"], "User_Mom")
+        self.assertEqual(scene["object_transfer"]["owner_after"], "User_Dad")
+
+    def test_role_actions_without_ownership_change_are_not_handover(self):
+        interaction_id = "handover-no-transfer"
+        self.agg.ingest(person(
+            "User_Mom", 16.5, "GivingObject", "Kitchen", "table_Zone",
+            {"x": 0, "z": 0}, {"x": 1, "z": 0}, "mom-h0",
+            interaction_id=interaction_id, held_object="cup"))
+        scene = self.agg.ingest(person(
+            "User_Dad", 16.5, "ReceivingObject", "Kitchen", "table_Zone",
+            {"x": 1, "z": 0}, {"x": -1, "z": 0}, "dad-h0",
+            interaction_id=interaction_id, held_object="none"))
+        self.assertEqual(scene["joint_action"], "None")
+        self.assertEqual(scene["joint_state"], "co_present_independent")
+
+    def test_interaction_ids_prevent_cross_trial_pairing(self):
+        self.agg.ingest(person(
+            "User_Mom", 16.5, "GivingObject", "Kitchen", "table_Zone",
+            {"x": 0, "z": 0}, {"x": 1, "z": 0}, "mom-h2",
+            interaction_id="trial-a", held_object="cup"))
+        self.assertIsNone(self.agg.ingest(person(
+            "User_Dad", 16.5, "ReceivingObject", "Kitchen", "table_Zone",
+            {"x": 1, "z": 0}, {"x": -1, "z": 0}, "dad-h2",
+            interaction_id="trial-b", held_object="none")))
+        scene = self.agg.ingest(person(
+            "User_Dad", 16.5, "ReceivingObject", "Kitchen", "table_Zone",
+            {"x": 1, "z": 0}, {"x": -1, "z": 0}, "dad-h3",
+            interaction_id="trial-a", held_object="none"))
+        self.assertEqual(scene["interaction_id"], "trial-a")
+
+    def test_close_facing_people_are_not_handover_without_role_actions(self):
+        self.agg.ingest(person(
+            "User_Mom", 20, "Watching", "LivingRoom", "sofa_Zone",
+            {"x": 0, "z": 0}, {"x": 1, "z": 0}, "mom-h4"))
+        scene = self.agg.ingest(person(
+            "User_Dad", 20, "Reading", "LivingRoom", "sofa_Zone",
+            {"x": 1, "z": 0}, {"x": -1, "z": 0}, "dad-h4"))
+        self.assertEqual(scene["joint_action"], "None")
+        self.assertEqual(scene["joint_state"], "co_present_independent")
+
+    def test_close_hands_are_supporting_context_not_transfer_proof(self):
+        self.agg.ingest(person(
+            "User_Mom", 18, "GivingObject", "Kitchen", "table_Zone",
+            {"x": 0, "z": 0}, {"x": 0, "z": 1}, "mom-h5",
+            interaction_id="hands-only", hands_distance=0.08,
+            hands_close=True))
+        scene = self.agg.ingest(person(
+            "User_Dad", 18, "ReceivingObject", "Kitchen", "table_Zone",
+            {"x": 1, "z": 0}, {"x": 0, "z": 1}, "dad-h5",
+            interaction_id="hands-only", hands_distance=0.08,
+            hands_close=True))
+        self.assertTrue(scene["relations"]["hands_close"])
+        self.assertEqual(scene["joint_action"], "None")
 
 
 if __name__ == "__main__":

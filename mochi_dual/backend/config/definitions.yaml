@@ -11,6 +11,23 @@ behavior_labels:
   - "Cleaning"
   - "UsingPhone"
   - "Typing"
+  - "GivingObject"
+  - "ReceivingObject"
+  - "OpeningFridge"
+  - "TakingBottleFromFridge"
+  - "ClosingFridge"
+  - "CarryingBottle"
+  - "PreparingCup"
+  - "PouringWater"
+  - "PuttingBottleDown"
+  - "TakingMealFromCounter"
+  - "CarryingMeal"
+  - "PlacingMealOnTable"
+  - "SittingAtDiningTable"
+  - "EatingMeal"
+  - "StandingFromDiningTable"
+  - "ClearingTable"
+  - "PuttingDishInSink"
   - "StandUp"
   - "PickingUp"
   - "PuttingDown"
@@ -23,6 +40,82 @@ no_weight_actions:
   - "Walking"
   - "Standing"
   - "StandUp"
+
+# Unity scenarios use fine-grained step names for sequence analysis, while the
+# HAR model predicts the stable behavior taxonomy above.  Map the step label to
+# the behavior level before computing experiment accuracy; keep the raw label
+# in experiment_logs for detailed workflow analysis.
+ground_truth_normalize_map:
+  TurningOnFaucet: "Opening"
+  WettingHands: "Cleaning"
+  ApplyingSoap: "Cleaning"
+  ScrubbingHands: "Cleaning"
+  RinsingHands: "Cleaning"
+  TurningOffFaucet: "Opening"
+  TakingTowel: "PickingUp"
+  DryingHands: "Cleaning"
+  ReturningTowel: "PuttingDown"
+
+  PickingUpCleaningSpray: "PickingUp"
+  SprayingCounter: "Cleaning"
+  ReturningCleaningSpray: "PuttingDown"
+  PickingUpCleaningCloth: "PickingUp"
+  WipingCounter: "Cleaning"
+  RinsingCleaningCloth: "Cleaning"
+  WringingCleaningCloth: "Cleaning"
+  ReturningCleaningCloth: "PuttingDown"
+
+  PickingUpTeaKettle: "PickingUp"
+  TurningOnFaucetForKettle: "Opening"
+  FillingTeaKettle: "Cooking"
+  TurningOffFaucetAfterKettle: "Opening"
+  PuttingFilledKettleDown: "PuttingDown"
+  AddingTeaBag: "Cooking"
+  PickingUpFilledKettle: "PickingUp"
+  PouringTea: "PouringWater"
+  ReturningTeaKettle: "PuttingDown"
+  PickingUpTeaCup: "PickingUp"
+  DrinkingTea: "Drinking"
+  ReturningTeaCup: "PuttingDown"
+
+  PickingUpApple: "PickingUp"
+  WashingApple: "Cleaning"
+  PlacingAppleOnBoard: "PuttingDown"
+  PickingUpKnife: "PickingUp"
+  CuttingFruit: "Cooking"
+  PuttingKnifeDown: "PuttingDown"
+  PlatingFruit: "PuttingDown"
+
+  PickingUpDirtyPlate: "PickingUp"
+  TurningOnFaucetForDishes: "Opening"
+  RinsingPlate: "Cleaning"
+  PickingUpSponge: "PickingUp"
+  ScrubbingPlate: "Cleaning"
+  FinalRinsePlate: "Cleaning"
+  PuttingSpongeDown: "PuttingDown"
+  PuttingPlateInDishRack: "PuttingDown"
+  TurningOffFaucetAfterDishes: "Opening"
+
+  # Functional Multi-Room Daily Routine V6.  Keep these descriptive labels
+  # in the experiment record while evaluating them against the stable HAR
+  # behavior taxonomy used by the current model.
+  SleepingInBed: "Laying"
+  WakingUp: "StandUp"
+  MakingBed: "Cleaning"
+  SittingAtDesk: "Sitting"
+  TypingAtDesk: "Typing"
+  StandingFromDesk: "StandUp"
+  PickingUpRemote: "PickingUp"
+  TurningOnTV: "Watching"
+  SittingOnSofa: "Sitting"
+  WatchingTV: "Watching"
+  DadSittingOnSofa: "Sitting"
+  WatchingTVTogether: "Watching"
+  StandingFromSofa: "StandUp"
+  TurningOffTV: "Watching"
+  ReturningRemote: "PuttingDown"
+  DadStandingFromSofa: "StandUp"
+  GoingToBed: "Laying"
 
 exclusive_behaviours:
   - "Laying"
@@ -54,6 +147,23 @@ affordance_descriptions:
   Cleaning:       "floor sink or surface where person cleans using broom mop or cloth"
   UsingPhone:     "sofa bed or chair where person uses smartphone or makes phone call"
   Typing:         "desk keyboard or monitor where person types on computer or laptop"
+  GivingObject:   "open area where a person extends a held object toward a nearby facing person"
+  ReceivingObject: "open area where a person reaches toward a nearby facing person to accept an object"
+  OpeningFridge:   "refrigerator where person pulls the door open before retrieving a drink"
+  TakingBottleFromFridge: "open refrigerator where person reaches inside and removes a bottle"
+  ClosingFridge:   "refrigerator where person pushes the open door closed after retrieving an item"
+  CarryingBottle:  "clear path between refrigerator counter and table while person carries a bottle"
+  PreparingCup:    "kitchen counter or sink where person positions a cup before pouring"
+  PouringWater:    "kitchen counter where person tilts a bottle above a cup to transfer liquid"
+  PuttingBottleDown: "kitchen counter where person returns the bottle to a stable surface after pouring"
+  TakingMealFromCounter: "kitchen counter where person picks up a prepared bowl or plate"
+  CarryingMeal:    "clear route from kitchen counter to dining table while person supports a meal"
+  PlacingMealOnTable: "dining table where person lowers a meal onto the tabletop"
+  SittingAtDiningTable: "dining chair aligned with table where person sits before eating"
+  EatingMeal:      "dining table place setting where seated person eats from a bowl or plate"
+  StandingFromDiningTable: "dining chair where person rises after completing the meal"
+  ClearingTable:   "dining table where person picks up the used bowl or plate"
+  PuttingDishInSink: "kitchen sink where person places the used dish after clearing the table"
   StandUp:        "sofa chair or bed where person rises from seated or lying position to stand up"
   PickingUp:      "floor or table where person bends down to pick up an object"
   PuttingDown:    "table shelf or surface where person sets down or places an object"
@@ -213,6 +323,78 @@ vision_prototypes:
     pulling door assembly outward executing swinging motion opening large interior storage appliance cabinet.
     cool cold air release from interior
 
+  OpeningFridge: >
+    standing in front of refrigerator one hand on door handle.
+    refrigerator door rotates from closed to open while person remains near the appliance.
+    NOT merely standing near refrigerator NOT closing the door
+
+  TakingBottleFromFridge: >
+    refrigerator door open person reaches into refrigerator interior.
+    hand grasps one bottle and removes it from storage while maintaining object continuity.
+    NOT opening only NOT returning bottle
+
+  ClosingFridge: >
+    standing beside open refrigerator person pushes door toward the frame.
+    refrigerator door rotates from open to fully closed after item retrieval.
+    NOT opening the refrigerator
+
+  CarryingBottle: >
+    person walking or standing after navigation while continuously holding the same bottle.
+    bottle remains associated with one hand between refrigerator counter and interaction area.
+    NOT drinking NOT giving the bottle
+
+  PreparingCup: >
+    person positions or picks up a cup at a kitchen counter before pouring.
+    cup is near bottle and sink or counter work surface.
+    NOT drinking NOT putting cup away
+
+  PouringWater: >
+    one hand tilts bottle above cup with bottle mouth aligned over cup opening.
+    continuous preparation action transferring liquid from bottle into cup.
+    NOT drinking NOT handing object to another person
+
+  PuttingBottleDown: >
+    person lowers the bottle after pouring and places its base on the kitchen counter.
+    hand releases only after the bottle is supported by the surface.
+    NOT dropping the bottle NOT handing it to another person
+
+  TakingMealFromCounter: >
+    person reaches toward prepared bowl or plate on kitchen counter and lifts it.
+    meal changes from counter-supported to hand-supported.
+    NOT cooking NOT merely standing by the counter
+
+  CarryingMeal: >
+    person supports the same bowl or plate while moving from kitchen toward dining table.
+    meal remains continuously associated with the person's hand.
+    NOT eating while walking NOT empty-handed walking
+
+  PlacingMealOnTable: >
+    person lowers the held meal onto the dining tabletop and releases after surface support.
+    NOT picking meal up NOT placing dish in sink
+
+  SittingAtDiningTable: >
+    person aligns with dining chair and lowers body into seated posture facing the table.
+    NOT standing near chair NOT lying down
+
+  EatingMeal: >
+    seated person repeatedly brings food or utensil from bowl toward mouth at dining table.
+    bowl or plate remains part of the active meal context.
+    NOT drinking only NOT preparing food
+
+  StandingFromDiningTable: >
+    person rises from dining chair after eating and returns to upright stance.
+    NOT sitting down NOT walking past the chair
+
+  ClearingTable: >
+    person reaches for used dish on dining table and lifts it for removal.
+    dish changes from table-supported to hand-supported.
+    NOT placing a fresh meal on table
+
+  PuttingDishInSink: >
+    person carries used bowl or plate to kitchen sink and lowers it into the basin.
+    dish changes from hand-supported to sink-supported.
+    NOT washing dishes NOT placing dish on dining table
+
   Laying: >
     body horizontal reclined flat spine fully extended parallel to ground floor.
     head supported resting total body weight distributed passive stillness repose.
@@ -249,6 +431,18 @@ vision_prototypes:
     seated upright forward workstation posture.
     both hands dual hands flat palms down fingers actively pressing tapping discrete keys input interface.
     wrists low forearms level synchronized bilateral hand activity typing working coding
+
+  GivingObject: >
+    standing close to another person and facing that person.
+    one or both arms extend a currently held cup bottle or small object toward the other person.
+    hand moves away from the giver's torso at chest or waist height to transfer possession.
+    NOT drinking NOT putting an object on furniture NOT alone
+
+  ReceivingObject: >
+    standing close to another person and facing that person.
+    one or both hands reach toward the other person's extended object to accept possession.
+    hands move forward at chest or waist height and the receiver initially holds no object.
+    NOT picking an object from floor NOT alone NOT using phone
 
   StandUp: >
     body transitioning from seated or lying position to upright standing posture.

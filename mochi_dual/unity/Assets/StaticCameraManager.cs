@@ -5,6 +5,7 @@ using UnityEngine;
 public class StaticCameraManager : MonoBehaviour
 {
     public static StaticCameraManager Instance { get; private set; }
+    public bool automaticCaptureEnabled = true;
 
     void Awake()
     {
@@ -29,7 +30,13 @@ public class StaticCameraManager : MonoBehaviour
     {
         "Drinking", "SeatedDrinking", "Sitting", "Eating",
         "Cooking",  "Opening",        "Laying",  "Watching",
-        "Reading",  "Cleaning",       "UsingPhone", "Typing", "StandUp"
+        "Reading",  "Cleaning",       "UsingPhone", "Typing", "StandUp",
+        "GivingObject", "ReceivingObject",
+        "OpeningFridge", "TakingBottleFromFridge", "ClosingFridge",
+        "CarryingBottle", "PreparingCup", "PouringWater", "PuttingBottleDown",
+        "TakingMealFromCounter", "CarryingMeal", "PlacingMealOnTable",
+        "SittingAtDiningTable", "EatingMeal", "StandingFromDiningTable",
+        "ClearingTable", "PuttingDishInSink"
     };
 
     Dictionary<string, List<CameraNode>> roomCameras      = new();
@@ -91,6 +98,44 @@ public class StaticCameraManager : MonoBehaviour
         yield return StartCoroutine(CaptureWithBestNodes(user, activity, cams));
     }
 
+    public IEnumerator TriggerNamedCapture(
+        UserEntity user, string activity, params string[] preferredNodeNames)
+    {
+        float lockWait = 0f;
+        while (IsCapturing(user.userID) && lockWait < 15f)
+        {
+            yield return new WaitForSeconds(0.1f);
+            lockWait += 0.1f;
+        }
+
+        var selected = new List<CameraNode>();
+        if (preferredNodeNames != null)
+        {
+            foreach (string preferredName in preferredNodeNames)
+            {
+                foreach (var roomEntry in roomCameras)
+                {
+                    CameraNode match = roomEntry.Value.Find(
+                        node => node != null && node.nodeName == preferredName);
+                    if (match != null && !selected.Contains(match)) selected.Add(match);
+                }
+            }
+        }
+
+        if (selected.Count == 0)
+        {
+            yield return StartCoroutine(TriggerManualCapture(user, activity));
+            yield break;
+        }
+
+        SetCapturing(user.userID, true);
+        Debug.Log($"[SCM] {user.userID} | {activity} | preferred views=["
+                + string.Join(", ", selected.ConvertAll(node => node.nodeName)) + "]");
+        yield return StartCoroutine(
+            virtualCameraBrain.ExecuteMultiCapture(user, selected, activity));
+        SetCapturing(user.userID, false);
+    }
+
     IEnumerator SmartScanRoutine(UserEntity user)
     {
         string  lastCaptured = "";
@@ -101,6 +146,13 @@ public class StaticCameraManager : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(0.1f);
+
+            if (!automaticCaptureEnabled)
+            {
+                lastCaptured = "";
+                stillTimer = 0f;
+                continue;
+            }
 
             Vector3 curPos = user.transform.position;
             float   speed  = Vector3.Distance(curPos, lastPos) / 0.1f;

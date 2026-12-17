@@ -90,6 +90,16 @@ public class SkeletonHelper : MonoBehaviour
         return Vector3.Distance(wrist.position, head.position) / bh;
     }
 
+    public float HandsDistance()
+    {
+        var left = Bone(HumanBodyBones.LeftHand);
+        var right = Bone(HumanBodyBones.RightHand);
+        if (left == null || right == null) return -1f;
+        float bh = BodyHeight();
+        if (bh <= 0f) return -1f;
+        return Vector3.Distance(left.position, right.position) / bh;
+    }
+
     public float KneeHipRatio()
     {
         var lKnee  = Bone(HumanBodyBones.LeftLowerLeg);
@@ -140,6 +150,7 @@ public class SkeletonHelper : MonoBehaviour
         float headPitch = MaybeNoise(HeadPitch(),        _noiseStd);
         float rH2h      = MaybeNoise(HandToHead(false),  distStd);
         float lH2h      = MaybeNoise(HandToHead(true),   distStd);
+        float handsDist = MaybeNoise(HandsDistance(),    distStd);
         float kneeHip   = MaybeNoise(KneeHipRatio(),     ratioStd);
         float rArm      = MaybeNoise(ArmElevation(false), _noiseStd);
         float lArm      = MaybeNoise(ArmElevation(true),  _noiseStd);
@@ -149,6 +160,7 @@ public class SkeletonHelper : MonoBehaviour
         _sb.Append("\"head_pitch\":");         _sb.Append(headPitch.ToString("F3", JsonUtil.Inv)); _sb.Append(',');
         _sb.Append("\"hand_to_head\":");       _sb.Append(rH2h.ToString("F3",     JsonUtil.Inv)); _sb.Append(',');
         _sb.Append("\"left_hand_to_head\":");  _sb.Append(lH2h.ToString("F3",     JsonUtil.Inv)); _sb.Append(',');
+        _sb.Append("\"hands_distance_self\":"); _sb.Append(handsDist.ToString("F3", JsonUtil.Inv)); _sb.Append(',');
         _sb.Append("\"knee_hip_ratio\":");     _sb.Append(kneeHip.ToString("F3",  JsonUtil.Inv)); _sb.Append(',');
         _sb.Append("\"arm_elevation\":");      _sb.Append(rArm.ToString("F3",     JsonUtil.Inv)); _sb.Append(',');
         _sb.Append("\"left_arm_elevation\":"); _sb.Append(lArm.ToString("F3",     JsonUtil.Inv)); _sb.Append(',');

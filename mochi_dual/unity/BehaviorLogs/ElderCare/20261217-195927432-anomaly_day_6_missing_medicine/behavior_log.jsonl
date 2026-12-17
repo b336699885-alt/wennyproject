@@ -1,0 +1,14 @@
+{"day":6,"time":"06:30","room":"Bedroom","actor":"Elder","action":"SleepingInBed"}
+{"day":6,"time":"07:00","room":"Bedroom","actor":"Elder","action":"WakingUp"}
+{"day":6,"time":"07:09","room":"Bedroom","actor":"Elder","action":"MakingBed"}
+{"day":6,"time":"09:00","room":"Study","actor":"Elder","action":"SittingAtDesk"}
+{"day":6,"time":"09:06","room":"Study","actor":"Elder","action":"TypingAtDesk"}
+{"day":6,"time":"12:00","room":"Study","actor":"Elder","action":"StandingFromDesk"}
+{"day":6,"time":"18:30","room":"LivingRoom","actor":"Elder","action":"PickingUpRemote"}
+{"day":6,"time":"18:36","room":"LivingRoom","actor":"Elder","action":"TurningOnTV"}
+{"day":6,"time":"18:42","room":"LivingRoom","actor":"Elder","action":"SittingOnSofa"}
+{"day":6,"time":"19:00","room":"LivingRoom","actor":"Elder","action":"WatchingTV"}
+{"day":6,"time":"21:00","room":"LivingRoom","actor":"Elder","action":"StandingFromSofa"}
+{"day":6,"time":"21:03","room":"LivingRoom","actor":"Elder","action":"TurningOffTV"}
+{"day":6,"time":"21:06","room":"LivingRoom","actor":"Elder","action":"ReturningRemote"}
+{"day":6,"time":"22:30","room":"Bedroom","actor":"Elder","action":"GoingToBed"}

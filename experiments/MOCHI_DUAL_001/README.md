@@ -14,7 +14,7 @@ or edited predictions.
 | Dad HAR | 54 / 56 = 96.43% |
 | Combined individual HAR | 105 / 112 = 93.75% |
 | Scene pairing | 35 / 35 = 100% |
-| Whole-scene exact match | 32 / 35 = 91.43% |
+| Whole-scene exact match | 32 / 35 = 91.43%  |
 
 The individual figures were recomputed from the 112 rows in
 `metrics/INDIVIDUAL_PREDICTIONS.csv`. Scene counts and exact match were

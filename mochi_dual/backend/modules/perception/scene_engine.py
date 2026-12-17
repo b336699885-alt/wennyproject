@@ -12,6 +12,12 @@ from pymongo import MongoClient
 
 class SceneEngine:
 
+    _PRIMARY_ANCHORS = (
+        "tv", "television", "stove", "oven", "refrigerator",
+        "fridge", "desk", "monitor", "bed", "sink",
+        "dining table", "table2", "sofa", "cabinet",
+    )
+
     def __init__(self, db, ollama_url: str, sbert_model,
                  ontology: dict, system_cfg: dict, behavior_labels: list):
         self.db           = db
@@ -91,6 +97,11 @@ class SceneEngine:
             "affinity_count": len(self._affinity_matrix),
             "zones":          [z["zone_name"] for z in self.zone_graph],
         }
+
+    @classmethod
+    def _is_primary_anchor_label(cls, label: str) -> bool:
+        normalized = (label or "").lower().strip()
+        return any(anchor in normalized for anchor in cls._PRIMARY_ANCHORS)
 
     def _build_proto_vecs(self):
         self._proto_labels = self.behavior_labels
@@ -266,11 +277,6 @@ class SceneEngine:
             affordance_vecs   = self._get_affordance_vecs()
             affordance_labels = self._affordance_labels
 
-            PRIMARY_ANCHORS   = {
-                "tv", "television", "stove", "oven", "refrigerator",
-                "fridge", "desk", "monitor", "bed", "sink",
-                "dining table", "table2", "sofa", "cabinet",
-            }
             SUPPORT_FURNITURE = {"chair", "stool", "seat"}
 
             furniture_all = []
@@ -323,15 +329,22 @@ class SceneEngine:
                 ch2 = top1_label in self._exclusive_behaviours
                 ch3 = any(fix in lbl_lower for fix in self._static_fixtures)
 
-                is_anchor = ch1 or ch2 or ch3
+                # Important functional surfaces must own a zone even when their
+                # semantic top-1/top-2 margin is small.  Without this, a dining
+                # table can become a dependent of a high-mass refrigerator and
+                # observations made at the table inherit refrigerator_Zone.
+                primary_anchor = self._is_primary_anchor_label(lbl_lower)
+
+                is_anchor = ch1 or ch2 or ch3 or primary_anchor
 
                 base = 0.0
                 if ch1: base = max(base, self._base_mass_ch12)
                 if ch2: base = max(base, self._base_mass_ch12)
                 if ch3: base = max(base, self._base_mass_ch3)
+                if primary_anchor: base = max(base, self._base_mass_ch12)
 
                 importance = 1.0
-                if any(p in lbl_lower for p in PRIMARY_ANCHORS):
+                if primary_anchor:
                     importance = 1.5
                 elif any(s in lbl_lower for s in SUPPORT_FURNITURE):
                     importance = 0.4
@@ -341,7 +354,7 @@ class SceneEngine:
                     "1" if ch1 else "_",
                     "2" if ch2 else "_",
                     "3" if ch3 else "_",
-                ])
+                ]) + ("P" if primary_anchor else "_")
                 f["is_anchor"] = is_anchor
                 f["mass"]      = mass
                 f["channel"]   = channel_str

@@ -21,6 +21,17 @@ debug_images/
 output/
 outputs/
 
+# Generated research captures (keep source, scenes and compact JSON logs)
+mochi_dual/unity/DailyLifeCaptures/
+mochi_dual/unity/DiningCaptures/
+mochi_dual/unity/FridgeDoorCaptures/
+mochi_dual/unity/HandoverCaptures/
+mochi_dual/unity/MultiRoomCaptures/
+
+# Unity-generated IDE project files
+mochi_dual/unity/Assembly-CSharp*.csproj
+mochi_dual/unity/unity.sln
+
 # IDE
 .vscode/
 .idea/

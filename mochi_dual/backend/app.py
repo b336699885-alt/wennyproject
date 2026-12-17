@@ -41,7 +41,7 @@ except ImportError:
 
 def _load_yaml(path: str) -> dict:
     if _YAML_OK and os.path.exists(path):
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             return _yaml.safe_load(f) or {}
     return {}
 
@@ -735,6 +735,16 @@ def _process_predict(episode_id: str, data: dict):
         "forward": est_forward or {},
         "held_object": held_doc.get("object", "none") if held_doc else "none",
         "ground_truth_action": activity,
+        "interaction_id": data.get("interaction_id", ""),
+        "interaction_phase": data.get("interaction_phase", ""),
+        "partner_user_id": data.get("partner_user_id", ""),
+        "ground_truth_joint_action": data.get("expected_joint_action", ""),
+        "object_id": data.get("object_id", ""),
+        "object_owner_before": data.get("object_owner_before", ""),
+        "object_owner_after": data.get("object_owner_after", ""),
+        "object_transfer_success": bool(data.get("object_transfer_success", False)),
+        "hands_distance": data.get("hands_distance", -1),
+        "hands_close": bool(data.get("hands_close", False)),
     })
 
     NO_RECORD = {"Walking", "Standing", "StandUp", "PickingUp", "PuttingDown"}
@@ -953,9 +963,11 @@ def set_device_state():
 
 @app.route("/object_event", methods=["POST"])
 def object_event():
-    data        = request.get_json()
+    data        = request.get_json() or {}
     user_id     = data.get("user_id")
     object_name = data.get("object")
+    object_id   = data.get("object_id", "")
+    interaction_id = data.get("interaction_id", "")
     now         = datetime.datetime.utcnow()
     if "pickup_time" in data:
         try:
@@ -963,8 +975,14 @@ def object_event():
                 data["pickup_time"].replace("Z", "+00:00")).replace(tzinfo=None)
         except Exception:
             pickup_time = now
-        db.object_events.insert_one({"user": user_id, "object": object_name,
-                                     "pickup_time": pickup_time, "putdown_time": None})
+        db.object_events.insert_one({
+            "user": user_id,
+            "object": object_name,
+            "object_id": object_id,
+            "interaction_id": interaction_id,
+            "pickup_time": pickup_time,
+            "putdown_time": None,
+        })
         print(f"[ObjectEvent] {user_id} picked up {object_name}")
     elif "putdown_time" in data:
         try:
@@ -972,12 +990,125 @@ def object_event():
                 data["putdown_time"].replace("Z", "+00:00")).replace(tzinfo=None)
         except Exception:
             putdown_time = now
+        query = {"user": user_id, "putdown_time": None}
+        if object_id:
+            query["object_id"] = object_id
         db.object_events.find_one_and_update(
-            {"user": user_id, "putdown_time": None},
+            query,
             {"$set": {"putdown_time": putdown_time}},
             sort=[("pickup_time", -1)])
         print(f"[ObjectEvent] {user_id} put down")
     return jsonify({"status": "ok"}), 200
+
+
+@app.route("/handover_event", methods=["POST"])
+def handover_event():
+    """Atomically move one tracked object from one Unity user to another."""
+    data = request.get_json() or {}
+    interaction_id = str(data.get("interaction_id", "")).strip()
+    object_id       = str(data.get("object_id", "")).strip()
+    object_name     = str(data.get("object", "")).strip()
+    owner_before    = str(data.get("owner_before", "")).strip()
+    owner_after     = str(data.get("owner_after", "")).strip()
+    quality_passed  = data.get("quality_passed") is True
+    object_supported = data.get("object_supported") is True
+    obstruction_free = data.get("obstruction_free") is True
+    arm_reach_valid = data.get("arm_reach_valid") is True
+    try:
+        hands_distance = float(data.get("hands_distance", -1))
+    except (TypeError, ValueError):
+        hands_distance = -1.0
+
+    if (not interaction_id or not object_id or not owner_before or
+            not owner_after or owner_before == owner_after):
+        return jsonify({
+            "status": "invalid",
+            "transfer_success": False,
+            "reason": "interaction_id, object_id and two different owners are required",
+        }), 400
+
+    quality_checks = {
+        "quality_passed": quality_passed,
+        "object_supported": object_supported,
+        "obstruction_free": obstruction_free,
+        "arm_reach_valid": arm_reach_valid,
+        "hands_distance": hands_distance,
+        "quality_reason": str(data.get("quality_reason", "not_provided")),
+    }
+    if (not quality_passed or not object_supported or not obstruction_free or
+            not arm_reach_valid or hands_distance < 0 or hands_distance > 0.22):
+        return jsonify({
+            "status": "quality_rejected",
+            "transfer_success": False,
+            "reason": "physical handover quality checks did not pass",
+            "quality": quality_checks,
+        }), 422
+
+    now = datetime.datetime.utcnow()
+    try:
+        transfer_time = datetime.datetime.fromisoformat(
+            str(data.get("transfer_time", "")).replace("Z", "+00:00")
+        ).replace(tzinfo=None)
+    except Exception:
+        transfer_time = now
+
+    source_query = {
+        "user": owner_before,
+        "object_id": object_id,
+        "putdown_time": None,
+    }
+    source_event = db.object_events.find_one(
+        source_query, sort=[("pickup_time", -1)])
+    if source_event is None:
+        return jsonify({
+            "status": "not_verified",
+            "transfer_success": False,
+            "reason": "source owner does not hold this object_id",
+            "object_id": object_id,
+        }), 409
+
+    db.object_events.update_one(
+        {"_id": source_event["_id"]},
+        {"$set": {
+            "putdown_time": transfer_time,
+            "transfer_to": owner_after,
+        }})
+    db.object_events.insert_one({
+        "user": owner_after,
+        "object": object_name or source_event.get("object", object_id),
+        "object_id": object_id,
+        "interaction_id": interaction_id,
+        "pickup_time": transfer_time,
+        "putdown_time": None,
+        "transfer_from": owner_before,
+    })
+
+    transfer_doc = {
+        "interaction_id": interaction_id,
+        "object_id": object_id,
+        "object": object_name or source_event.get("object", object_id),
+        "owner_before": owner_before,
+        "owner_after": owner_after,
+        "transfer_time": transfer_time,
+        "transfer_success": True,
+        "verification": "same_object_owner_changed",
+        "quality": quality_checks,
+        "created_at": now,
+    }
+    db.handover_events.update_one(
+        {"interaction_id": interaction_id, "object_id": object_id},
+        {"$set": transfer_doc},
+        upsert=True)
+    print(f"[HandoverEvent] {object_id}: {owner_before} -> {owner_after} verified")
+    return jsonify({
+        "status": "verified",
+        "transfer_success": True,
+        "interaction_id": interaction_id,
+        "object_id": object_id,
+        "owner_before": owner_before,
+        "owner_after": owner_after,
+        "joint_action": "HandOverObject",
+    }), 200
 
 
 @app.route("/track_position", methods=["POST"])
